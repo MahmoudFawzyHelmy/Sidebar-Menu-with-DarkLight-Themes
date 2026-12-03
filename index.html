@@ -3,91 +3,208 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- link css icons -->
+    <meta name="theme-color" content="#f6f7fb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,-50..200"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
     />
     <link rel="stylesheet" href="style.css" />
-    <title>Sidebar Menu with DarkLight Themes</title>
+    <title>Lumina Dashboard</title>
   </head>
   <body>
-    <aside class="sidebar">
-      <!-- sidebar header -->
+    <aside class="sidebar" aria-label="Main navigation">
       <header class="sidebar-header">
-        <img src="logo.png" alt="logo" class="header-logo" />
-        <button class="sidebar-toggle">
-          <span class="material-symbols-outlined"> chevron_left </span>
+        <a href="#" class="brand" aria-label="Lumina dashboard">
+          <img src="logo.png" alt="" class="header-logo" />
+          <span class="brand-name">Lumina</span>
+        </a>
+        <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+          <span class="material-symbols-outlined">chevron_left</span>
         </button>
       </header>
 
       <div class="sidebar-content">
-        <!-- search form -->
-        <form action="" class="search-form">
-          <span class="material-symbols-outlined"> search </span>
-          <input type="search" placeholder="Search....." required />
+        <form class="search-form" role="search">
+          <span class="material-symbols-outlined">search</span>
+          <input type="search" placeholder="Search" aria-label="Search" />
         </form>
 
-        <!-- menu list -->
-        <ul class="menu-list">
-          <li class="menu-item">
-            <a href="#" class="menu-link active">
-              <span class="material-symbols-outlined"> dashboard </span>
-              <span class="menu-label">Dashboard</span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#" class="menu-link">
-              <span class="material-symbols-outlined"> insert_chart </span>
-              <span class="menu-label">Analysis </span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#" class="menu-link">
-              <span class="material-symbols-outlined"> notifications </span>
-              <span class="menu-label">Notifications</span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#" class="menu-link">
-              <span class="material-symbols-outlined"> star </span>
-              <span class="menu-label">Favourties</span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#" class="menu-link">
-              <span class="material-symbols-outlined"> storefront </span>
-              <span class="menu-label">Prdoucts</span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#" class="menu-link">
-              <span class="material-symbols-outlined"> group </span>
-              <span class="menu-label">Customers</span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#" class="menu-link">
-              <span class="material-symbols-outlined"> settings </span>
-              <span class="menu-label">Settigs</span>
-            </a>
-          </li>
-        </ul>
+        <nav>
+          <p class="menu-heading">Workspace</p>
+          <ul class="menu-list">
+            <li>
+              <a href="#overview" class="menu-link active" aria-current="page">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="menu-label">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#analytics" class="menu-link">
+                <span class="material-symbols-outlined">monitoring</span>
+                <span class="menu-label">Analytics</span>
+              </a>
+            </li>
+            <li>
+              <a href="#orders" class="menu-link">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="menu-label">Orders</span>
+                <span class="menu-badge">8</span>
+              </a>
+            </li>
+            <li>
+              <a href="#customers" class="menu-link">
+                <span class="material-symbols-outlined">group</span>
+                <span class="menu-label">Customers</span>
+              </a>
+            </li>
+            <li>
+              <a href="#products" class="menu-link">
+                <span class="material-symbols-outlined">storefront</span>
+                <span class="menu-label">Products</span>
+              </a>
+            </li>
+          </nav>
+
+          <nav class="secondary-nav">
+            <p class="menu-heading">Account</p>
+            <ul class="menu-list">
+              <li>
+                <a href="#notifications" class="menu-link">
+                  <span class="material-symbols-outlined">notifications</span>
+                  <span class="menu-label">Notifications</span>
+                  <span class="notification-badge">3</span>
+                </a>
+              </li>
+              <li>
+                <a href="#settings" class="menu-link">
+                  <span class="material-symbols-outlined">settings</span>
+                  <span class="menu-label">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
       </div>
 
-      <!-- sidebar footer -->
       <div class="sidebar-footer">
-        <button class="theme-toggle">
-          <div class="theme-label">
-            <span class="material-symbols-outlined"> dark_mode </span>
-            <span class="theme-text"> Dark Mode </span>
-          </div>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <span class="theme-label">
+            <span class="material-symbols-outlined theme-icon">dark_mode</span>
+            <span class="theme-text">Dark mode</span>
+          </span>
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-indicator"></span>
+          </span>
         </button>
-        <div class="theme-toggle-track">
-          <div class="theme-toggle-idicator"></div>
-        </div>
       </div>
     </aside>
+
+    <button class="mobile-overlay" type="button" aria-label="Close navigation"></button>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="topbar-heading">
+          <p class="eyebrow">Overview</p>
+          <h1>Good morning, Mahmoud</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="profile-button" type="button" aria-label="Open profile">
+            <span class="profile-avatar">MH</span>
+            <span class="profile-copy">
+              <strong>Mahmoud Helmy</strong>
+              <small>Administrator</small>
+            </span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Key statistics">
+        <article class="stat-card">
+          <span class="stat-icon purple"><span class="material-symbols-outlined">payments</span></span>
+          <div class="stat-copy">
+            <p>Total revenue</p>
+            <div><h2>$24,780</h2><span class="trend positive"><span class="material-symbols-outlined">north_east</span>12.5%</span></div>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon blue"><span class="material-symbols-outlined">shopping_bag</span></span>
+          <div class="stat-copy">
+            <p>Total orders</p>
+            <div><h2>1,246</h2><span class="trend positive"><span class="material-symbols-outlined">north_east</span>8.2%</span></div>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon orange"><span class="material-symbols-outlined">group</span></span>
+          <div class="stat-copy">
+            <p>Customers</p>
+            <div><h2>8,549</h2><span class="trend positive"><span class="material-symbols-outlined">north_east</span>5.7%</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel" id="analytics">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">Performance</p>
+              <h2>Revenue overview</h2>
+            </div>
+            <button class="period-button" type="button">Last 7 days <span class="material-symbols-outlined">expand_more</span></button>
+          </header>
+          <div class="chart-summary">
+            <strong>$7,420</strong>
+            <span><span class="material-symbols-outlined">north_east</span> 18.2% from last week</span>
+          </div>
+          <div class="chart" aria-label="Revenue chart for the last seven days">
+            <div class="chart-grid"><i></i><i></i><i></i><i></i></div>
+            <div class="bar" style="--height:44%"><span>Mon</span></div>
+            <div class="bar" style="--height:63%"><span>Tue</span></div>
+            <div class="bar" style="--height:52%"><span>Wed</span></div>
+            <div class="bar" style="--height:78%"><span>Thu</span></div>
+            <div class="bar" style="--height:68%"><span>Fri</span></div>
+            <div class="bar featured" style="--height:88%"><span>Sat</span></div>
+            <div class="bar" style="--height:72%"><span>Sun</span></div>
+          </div>
+        </article>
+
+        <article class="panel activity-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">Recent</p>
+              <h2>Activity</h2>
+            </div>
+            <button class="icon-button small" type="button" aria-label="More options">
+              <span class="material-symbols-outlined">more_horiz</span>
+            </button>
+          </header>
+          <ul class="activity-list">
+            <li>
+              <span class="activity-avatar lavender">SA</span>
+              <div><strong>Sarah Ahmed</strong><p>Placed a new order</p></div>
+              <time>2m</time>
+            </li>
+            <li>
+              <span class="activity-avatar green">OM</span>
+              <div><strong>Omar Mohamed</strong><p>Subscribed to Pro</p></div>
+              <time>18m</time>
+            </li>
+            <li>
+              <span class="activity-avatar peach">LN</span>
+              <div><strong>Laila Nour</strong><p>Left a 5-star review</p></div>
+              <time>1h</time>
+            </li>
+          </ul>
+          <button class="view-all-button" type="button">View all activity <span class="material-symbols-outlined">arrow_forward</span></button>
+        </article>
+      </section>
+    </main>
+
     <script src="main.js"></script>
   </body>
 </html>
